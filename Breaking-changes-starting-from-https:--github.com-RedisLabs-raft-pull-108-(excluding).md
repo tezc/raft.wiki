@@ -29,7 +29,7 @@ typedef int (
 
 3- https://github.com/RedisLabs/raft/pull/121
 
-- raft_load_snapshot_f(): Changed order of arguments `term` and `index` to be inline with raft_begin_load_snapshot()
+- `raft_load_snapshot_f()`: Changed order of arguments `term` and `index` to be inline with `raft_begin_load_snapshot()`
   (it was common source of a bug in our tests. e.g. mixing term and index by mistake causes hard to find bugs)
 ```c
 typedef int (
