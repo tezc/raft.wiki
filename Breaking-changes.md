@@ -1,3 +1,6 @@
+Breaking changes after https://github.com/RedisLabs/raft/pull/108.
+
+
 1- https://github.com/RedisLabs/raft/pull/114
 
 Callback signature change: Added `void *user_data`
@@ -61,6 +64,7 @@ typedef void (
 Deleted `raft_set_snapshot_metadata()` API function.
 
 In https://github.com/RedisLabs/raft/pull/118, we introduced `raft_restore_snapshot()`  which makes `raft_set_snapshot_metadata()` obsolete. 
+
 
 6- https://github.com/RedisLabs/raft/pull/129
 
