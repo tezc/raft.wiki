@@ -1,6 +1,6 @@
 1- https://github.com/RedisLabs/raft/pull/114
 
-Callback signature change, added `void *user_data`
+Callback signature change: Added `void *user_data`
 
 ```c
 typedef int (
@@ -29,7 +29,8 @@ typedef int (
 
 3- https://github.com/RedisLabs/raft/pull/121
 
-- raft_load_snapshot_f(): Changed order of arguments term and index to be inline with raft_begin_load_snapshot()
+- raft_load_snapshot_f(): Changed order of arguments `term` and `index` to be inline with raft_begin_load_snapshot()
+  (it was common source of a bug in our tests. e.g. mixing term and index by mistake causes hard to find bugs)
 ```c
 typedef int (
 *raft_load_snapshot_f
@@ -43,8 +44,7 @@ typedef int (
 
 4- https://github.com/RedisLabs/raft/pull/127
 
-- raft_log_f() callback will not pass node_id_t anymore.
-Sender and receiver will be part of the log line as you can see above.
+- Signature change: raft_log_f() callback will not pass `node_id_t` anymore. (Reasoning: Not all log lines are related with a node)
 
 ```c
 typedef void (
@@ -64,7 +64,7 @@ In https://github.com/RedisLabs/raft/pull/118, we introduced `raft_restore_snaps
 
 6- https://github.com/RedisLabs/raft/pull/129
 
-Changed signature of:
+Changed signature of callback:
 
 ```c
 int (*pop) (void *log, raft_index_t from_idx);
@@ -75,3 +75,7 @@ Deleted API function:
 ```c
 int raft_pop_entry(raft_server_t* me);
 ```
+
+7- https://github.com/RedisLabs/raft/pull/141
+
+Moved internal functions into the private API (raft_private.h). Application is supposed to include "raft.h" only. 
