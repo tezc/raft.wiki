@@ -44,7 +44,7 @@ typedef int (
 
 4- https://github.com/RedisLabs/raft/pull/127
 
-- Signature change: raft_log_f() callback will not pass `node_id_t` anymore. (Reasoning: Not all log lines are related with a node)
+- Signature change: `raft_log_f()` callback will not pass `node_id_t` anymore. (Reasoning: Not all log lines are related with a node)
 
 ```c
 typedef void (
