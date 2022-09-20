@@ -83,3 +83,7 @@ int raft_pop_entry(raft_server_t* me);
 7- https://github.com/RedisLabs/raft/pull/141
 
 Moved internal functions into the private API (raft_private.h). Application is supposed to include "raft.h" only. 
+
+8- Please see how to restore the state after a restart: https://github.com/RedisLabs/raft/blob/master/docs/Using.md#restore-state-after-a-restart
+
+See how to configure libraft from snapshot: https://github.com/RedisLabs/raft/blob/master/docs/Using.md#restoring-from-snapshot
